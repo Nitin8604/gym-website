@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerFlex Gym - Premium Fitness Experience</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;500&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-dumbbell"></i>
+                Power<span>Flex</span> Gym
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#booking">Classes</a></li>
+                    <li><a href="#tracker">Tracker</a></li>
+                    <li><a href="#calculator">Pricing</a></li>
+                </ul>
+            </nav>
+            <a href="#booking" class="btn">Book a Class</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Transform Your Body, Transform Your Life</h1>
+            <p>Join PowerFlex Gym today and experience world-class facilities, expert trainers, and a community that supports your fitness journey.</p>
+            <div class="hero-buttons">
+                <a href="#booking" class="btn">Start Training</a>
+                <a href="#calculator" class="btn btn-outline">View Plans</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2 class="section-title">Why <span>Choose Us</span></h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <i class="fas fa-dumbbell"></i>
+                    <h3>Modern Equipment</h3>
+                    <p>State-of-the-art fitness equipment from leading brands for effective workouts.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Expert Trainers</h3>
+                    <p>Certified personal trainers with years of experience to guide your fitness journey.</p>
+                </div>
+                <div class="feature-card">
+                    <i class="fas fa-clock"></i>
+                    <h3>24/7 Access</h3>
+                    <p>Flexible hours that fit your schedule, including 24/7 access for premium members.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Class Booking Section -->
+    <section class="booking" id="booking">
+        <div class="container">
+            <h2 class="section-title">Book a <span>Fitness Class</span></h2>
+            <div class="booking-container">
+                <div class="booking-form">
+                    <h3>Reserve Your Spot</h3>
+                    <form id="bookingForm">
+                        <div class="form-group">
+                            <label for="className">Class Type</label>
+                            <select id="className" required>
+                                <option value="">Select a class</option>
+                                <option value="yoga">Yoga & Meditation</option>
+                                <option value="hiit">HIIT Training</option>
+                                <option value="cycling">Indoor Cycling</option>
+                                <option value="strength">Strength Training</option>
+                                <option value="zumba">Zumba Dance</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookingDate">Date</label>
+                            <input type="date" id="bookingDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookingTime">Time</label>
+                            <select id="bookingTime" required>
+                                <option value="">Select time</option>
+                                <option value="morning">6:00 AM - 7:00 AM</option>
+                                <option value="midmorning">9:00 AM - 10:00 AM</option>
+                                <option value="afternoon">4:00 PM - 5:00 PM</option>
+                                <option value="evening">6:00 PM - 7:00 PM</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="instructor">Preferred Instructor</label>
+                            <select id="instructor">
+                                <option value="">Any instructor</option>
+                                <option value="sarah">Sarah Johnson</option>
+                                <option value="mike">Mike Rodriguez</option>
+                                <option value="lisa">Lisa Chen</option>
+                                <option value="david">David Wilson</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn">Book Now</button>
+                    </form>
+                </div>
+                <div class="booking-calendar">
+                    <h3>Class Schedule</h3>
+                    <div class="calendar-header">
+                        <button id="prevMonth" class="btn btn-outline"><i class="fas fa-chevron-left"></i></button>
+                        <h4 id="currentMonth">September 2023</h4>
+                        <button id="nextMonth" class="btn btn-outline"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid">
+                        <!-- Calendar will be generated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workout Tracker -->
+    <section class="workout-tracker" id="tracker">
+        <div class="container">
+            <h2 class="section-title">Workout <span>Progress Tracker</span></h2>
+            <div class="tracker-container">
+                <div class="progress-circle">
+                    <svg viewBox="0 0 100 100">
+                        <circle class="circle-bg" cx="50" cy="50" r="45"></circle>
+                        <circle class="circle" cx="50" cy="50" r="45" stroke-dasharray="283" stroke-dashoffset="283"></circle>
+                    </svg>
+                    <div class="progress-value">0%</div>
+                </div>
+                <div class="workout-controls">
+                    <h3>Track Your Progress</h3>
+                    <p>Set your fitness goals and track your weekly progress</p>
+                    <input type="number" id="workoutGoal" class="workout-input" placeholder="Workout goal (hours per week)" min="1" max="20">
+                    <input type="number" id="workoutCompleted" class="workout-input" placeholder="Completed (hours this week)" min="0" max="20">
+                    <button id="updateProgress" class="btn">Update Progress</button>
+                    <div id="workoutMessage" style="margin-top: 20px; font-weight: 600;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Membership Calculator -->
+    <section class="calculator" id="calculator">
+        <div class="container">
+            <h2 class="section-title">Membership <span>Calculator</span></h2>
+            <div class="calculator-container">
+                <div class="calculator-form">
+                    <h3>Find Your Plan</h3>
+                    <form id="calculatorForm">
+                        <div class="form-group">
+                            <label for="membershipType">Membership Type</label>
+                            <select id="membershipType" required>
+                                <option value="basic">Basic ($49/month)</option>
+                                <option value="premium" selected>Premium ($79/month)</option>
+                                <option value="elite">Elite ($129/month)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="trainingSessions">Personal Training Sessions (per month)</label>
+                            <input type="range" id="trainingSessions" class="calculator-slider" min="0" max="8" value="2">
+                            <div id="sessionValue">2 sessions</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="contractLength">Contract Length</label>
+                            <select id="contractLength" required>
+                                <option value="1">1 month (no discount)</option>
+                                <option value="3">3 months (5% discount)</option>
+                                <option value="6">6 months (10% discount)</option>
+                                <option value="12">12 months (15% discount)</option>
+                            </select>
+                        </div>
+                        <button type="button" id="calculatePrice" class="btn">Calculate Price</button>
+                    </form>
+                </div>
+                <div class="calculator-result">
+                    <h3>Your Membership Plan</h3>
+                    <p>Estimated monthly price:</p>
+                    <div class="result-value" id="calculatedPrice">$79.00</div>
+                    <p>All plans include access to all facilities, group classes, and locker rooms.</p>
+                    <button id="joinNow" class="btn" style="margin-top: 20px;">Join Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <div class="footer-logo">Power<span>Flex</span> Gym</div>
+                    <p>Your journey to a healthier lifestyle starts here. We're committed to helping you reach your fitness goals in a supportive community.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#booking">Classes</a></li>
+                        <li><a href="#tracker">Tracker</a></li>
+                        <li><a href="#calculator">Pricing</a></li>
+                    </ul>
+                </div>
+                <div class="footer-hours">
+                    <h3>Opening Hours</h3>
+                    <p><span>Monday - Friday:</span> <span>5:00am - 11:00pm</span></p>
+                    <p><span>Saturday:</span> <span>7:00am - 9:00pm</span></p>
+                    <p><span>Sunday:</span> <span>7:00am - 9:00pm</span></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 PowerFlex Gym. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <h2>Success!</h2>
+            <p id="modalMessage">Your class has been booked successfully.</p>
+            <button class="btn" id="closeModal">Continue</button>
+        </div>
+    </div>
+    <script>
+  // API Base URL - change this to your server URL
+  const API_BASE = 'http://localhost:5000/api';
+
+  // DOM Elements
+  const bookingForm = document.getElementById('bookingForm');
+  const calculatorForm = document.getElementById('calculatorForm');
+  const contactForm = document.getElementById('contactForm');
+  const calculateButton = document.getElementById('calculatePrice');
+  const updateProgressButton = document.getElementById('updateProgress');
+  const successModal = document.getElementById('successModal');
+  const closeModal = document.getElementById('closeModal');
+  const modalMessage = document.getElementById('modalMessage');
+  const trainingSessions = document.getElementById('trainingSessions');
+  const sessionValue = document.getElementById('sessionValue');
+  const prevMonthButton = document.getElementById('prevMonth');
+  const nextMonthButton = document.getElementById('nextMonth');
+  const currentMonthElement = document.getElementById('currentMonth');
+  const calendarGrid = document.getElementById('calendarGrid');
+  const joinNowButton = document.getElementById('joinNow');
+
+  // Current date for calendar
+  let currentDate = new Date();
+  let currentMonth = currentDate.getMonth();
+  let currentYear = currentDate.getFullYear();
+
+  // Membership prices
+  const membershipPrices = {
+    basic: 49,
+    premium: 79,
+    elite: 129
+  };
+
+  // Contract discounts
+  const contractDiscounts = {
+    1: 0,
+    3: 0.05,
+    6: 0.1,
+    12: 0.15
+  };
+
+  // Training session price
+  const sessionPrice = 25;
+
+  // Initialize calendar
+  function initCalendar() {
+    renderCalendar(currentMonth, currentYear);
+  }
+
+  // Render calendar
+  function renderCalendar(month, year) {
+    // Clear previous calendar
+    calendarGrid.innerHTML = '';
+    
+    // Set current month text
+    const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    currentMonthElement.textContent = `${monthNames[month]} ${year}`;
+    
+    // Get first day of month and number of days
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    
+    // Create day headers
+    const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+    for (let i = 0; i < 7; i++) {
+      const dayHeader = document.createElement('div');
+      dayHeader.classList.add('calendar-cell');
+      dayHeader.style.fontWeight = 'bold';
+      dayHeader.textContent = dayNames[i];
+      calendarGrid.appendChild(dayHeader);
+    }
+    
+    // Add empty cells for days before first day of month
+    for (let i = 0; i < firstDay; i++) {
+      const emptyCell = document.createElement('div');
+      emptyCell.classList.add('calendar-cell');
+      emptyCell.style.visibility = 'hidden';
+      calendarGrid.appendChild(emptyCell);
+    }
+    
+    // Add cells for each day of the month
+    for (let day = 1; day <= daysInMonth; day++) {
+      const dayCell = document.createElement('div');
+      dayCell.classList.add('calendar-cell');
+      dayCell.textContent = day;
+      
+      // Highlight current day
+      if (day === currentDate.getDate() && month === currentDate.getMonth() && year === currentDate.getFullYear()) {
+        dayCell.classList.add('selected');
+      }
+      
+      // Add click event to select a day
+      dayCell.addEventListener('click', () => {
+        const selected = document.querySelector('.calendar-cell.selected');
+        if (selected) selected.classList.remove('selected');
+        dayCell.classList.add('selected');
+        
+        // Set the selected date in the form
+        const selectedDate = new Date(year, month, day);
+        document.getElementById('bookingDate').valueAsDate = selectedDate;
+      });
+      
+      calendarGrid.appendChild(dayCell);
+    }
+  }
+
+  // Update progress circle
+  function updateProgressCircle(percentage) {
+    const circle = document.querySelector('.circle');
+    const radius = circle.r.baseVal.value;
+    const circumference = 2 * Math.PI * radius;
+    
+    const offset = circumference - (percentage / 100) * circumference;
+    circle.style.strokeDasharray = `${circumference} ${circumference}`;
+    circle.style.strokeDashoffset = offset;
+    
+    document.querySelector('.progress-value').textContent = `${percentage}%`;
+    
+    // Change color based on percentage
+    if (percentage < 30) {
+      circle.style.stroke = '#ff4d4d';
+    } else if (percentage < 70) {
+      circle.style.stroke = '#ffa64d';
+    } else {
+      circle.style.stroke = '#28a745';
+    }
+  }
+
+  // Calculate membership price
+  function calculateMembershipPrice() {
+    const membershipType = document.getElementById('membershipType').value;
+    const sessions = parseInt(document.getElementById('trainingSessions').value);
+    const contractLength = parseInt(document.getElementById('contractLength').value);
+    
+    let basePrice = membershipPrices[membershipType];
+    let sessionCost = sessions * sessionPrice;
+    let totalMonthly = basePrice + sessionCost;
+    
+    // Apply contract discount
+    const discount = contractDiscounts[contractLength];
+    totalMonthly = totalMonthly * (1 - discount);
+    
+    // Update UI
+    document.getElementById('calculatedPrice').textContent = `$${totalMonthly.toFixed(2)}`;
+  }
+
+  // API Functions
+  async function submitMembership(formData) {
+    try {
+      const response = await fetch(`${API_BASE}/membership`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      });
+      
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      console.error('Error submitting membership:', error);
+      throw error;
+    }
+  }
+
+  async function submitClassBooking(formData) {
+    try {
+      const response = await fetch(`${API_BASE}/booking`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      });
+      
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      console.error('Error submitting class booking:', error);
+      throw error;
+    }
+  }
+
+  async function submitContact(formData) {
+    try {
+      const response = await fetch(`${API_BASE}/contact`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      });
+      
+      const data = await response.json();
+      return data;
+    } catch (error) {
+      console.error('Error submitting contact form:', error);
+      throw error;
+    }
+  }
+
+  // Event Listeners
+  bookingForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    // Get form values
+    const className = document.getElementById('className').value;
+    const classDate = document.getElementById('bookingDate').value;
+    const classTime = document.getElementById('bookingTime').value;
+    const instructor = document.getElementById('instructor').value;
+    const name = document.getElementById('bookingName').value;
+    const email = document.getElementById('bookingEmail').value;
+    
+    // Prepare data for API
+    const bookingData = {
+      name,
+      email,
+      className,
+      classDate,
+      classTime,
+      instructor
+    };
+    
+    try {
+      // Submit to backend
+      const result = await submitClassBooking(bookingData);
+      
+      // Show success message
+      modalMessage.textContent = result.message || `You have successfully booked a ${document.getElementById('className').options[document.getElementById('className').selectedIndex].text} class on ${classDate} at ${document.getElementById('bookingTime').options[document.getElementById('bookingTime').selectedIndex].text}.`;
+      successModal.style.display = 'flex';
+      
+      // Reset form
+      bookingForm.reset();
+    } catch (error) {
+      modalMessage.textContent = 'Failed to book class. Please try again.';
+      successModal.style.display = 'flex';
+    }
+  });
+
+  contactForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    
+    // Get form values
+    const name = document.getElementById('contactName').value;
+    const email = document.getElementById('contactEmail').value;
+    const message = document.getElementById('contactMessage').value;
+    
+    // Prepare data for API
+    const contactData = {
+      name,
+      email,
+      message
+    };
+    
+    try {
+      // Submit to backend
+      const result = await submitContact(contactData);
+      
+      // Show success message
+      modalMessage.textContent = result.message || 'Your message has been sent successfully!';
+      successModal.style.display = 'flex';
+      
+      // Reset form
+      contactForm.reset();
+    } catch (error) {
+      modalMessage.textContent = 'Failed to send message. Please try again.';
+      successModal.style.display = 'flex';
+    }
+  });
+
+  joinNowButton.addEventListener('click', async function() {
+    // Get membership form values
+    const name = document.getElementById('memberName').value;
+    const email = document.getElementById('memberEmail').value;
+    const phone = document.getElementById('memberPhone').value;
+    const membershipType = document.getElementById('membershipType').value;
+    const trainingSessions = parseInt(document.getElementById('trainingSessions').value);
+    const contractLength = parseInt(document.getElementById('contractLength').value);
+    
+    // Calculate price
+    let basePrice = membershipPrices[membershipType];
+    let sessionCost = trainingSessions * sessionPrice;
+    let totalMonthly = basePrice + sessionCost;
+    const discount = contractDiscounts[contractLength];
+    totalMonthly = totalMonthly * (1 - discount);
+    
+    // Prepare data for API
+    const membershipData = {
+      name,
+      email,
+      phone,
+      membershipType,
+      trainingSessions,
+      contractLength,
+      totalPrice: totalMonthly
+    };
+    
+    try {
+      // Submit to backend
+      const result = await submitMembership(membershipData);
+      
+      // Show success message
+      modalMessage.textContent = result.message || 'Thank you for your interest in joining PowerFlex Gym! Our team will contact you shortly to complete your membership registration.';
+      successModal.style.display = 'flex';
+    } catch (error) {
+      modalMessage.textContent = 'Failed to process membership. Please try again.';
+      successModal.style.display = 'flex';
+    }
+  });
+
+  calculateButton.addEventListener('click', calculateMembershipPrice);
+
+  updateProgressButton.addEventListener('click', function() {
+    const goal = parseInt(document.getElementById('workoutGoal').value);
+    const completed = parseInt(document.getElementById('workoutCompleted').value);
+    
+    if (isNaN(goal) || isNaN(completed)) {
+      document.getElementById('workoutMessage').textContent = 'Please enter valid numbers for goal and completed hours.';
+      document.getElementById('workoutMessage').style.color = '#ff4d4d';
+      return;
+    }
+    
+    if (completed > goal) {
+      document.getElementById('workoutMessage').textContent = 'Congratulations! You have exceeded your goal!';
+      document.getElementById('workoutMessage').style.color = '#28a745';
+      updateProgressCircle(100);
+    } else {
+      const percentage = Math.round((completed / goal) * 100);
+      document.getElementById('workoutMessage').textContent = `You have completed ${percentage}% of your weekly goal. Keep going!`;
+      document.getElementById('workoutMessage').style.color = '#2c3e50';
+      updateProgressCircle(percentage);
+    }
+  });
+
+  closeModal.addEventListener('click', function() {
+    successModal.style.display = 'none';
+  });
+
+  trainingSessions.addEventListener('input', function() {
+    sessionValue.textContent = `${this.value} session${this.value != 1 ? 's' : ''}`;
+  });
+
+  prevMonthButton.addEventListener('click', function() {
+    currentMonth--;
+    if (currentMonth < 0) {
+      currentMonth = 11;
+      currentYear--;
+    }
+    renderCalendar(currentMonth, currentYear);
+  });
+
+  nextMonthButton.addEventListener('click', function() {
+    currentMonth++;
+    if (currentMonth > 11) {
+      currentMonth = 0;
+      currentYear++;
+    }
+    renderCalendar(currentMonth, currentYear);
+  });
+
+  // Initialize the page
+  document.addEventListener('DOMContentLoaded', function() {
+    // Set today's date as default for booking
+    document.getElementById('bookingDate').valueAsDate = new Date();
+    
+    // Initialize calendar
+    initCalendar();
+    
+    // Calculate initial membership price
+    calculateMembershipPrice();
+    
+    // Initialize progress circle
+    updateProgressCircle(0);
+  });
+</script>
+</body>
+</html>
